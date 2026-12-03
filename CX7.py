@@ -18,7 +18,7 @@ def get_token(url: str, apiKey: str, apiSecret: str, certification: str) -> str:
     files=[]
     headers = {}
 
-    response = requests.request("POST", url, headers=headers, data=payload, files=files, verify = certification)
+    response = requests.request("POST", url, headers=headers, data=payload, files=files, verify = False)
     json_object = json.loads(response.text)
     print(json_object)
     if json_object['payload'] and json_object['payload']['token']:
@@ -44,7 +44,7 @@ def get_punches(url: str, page: int, token: str, beginTime: str, endTime: str, c
     files=[]
     headers = {}
 
-    response = requests.request("POST", url, headers=headers, data=payload, files=files, verify = certification)
+    response = requests.request("POST", url, headers=headers, data=payload, files=files, verify = False)
     #print(f"response: {response.text}")
     return response.text
 
